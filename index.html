@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee5d5">
+<title>Her 2026 — A Year of Adventures</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@500;600&display=swap');
+:root{--paper:#f3ecdf;--paper2:#e9dfce;--ink:#332a24;--muted:#796b5d;--rust:#a4513c;--sage:#69745c;--line:#d7c9b5;--white:#fffaf1;--shadow:0 18px 50px rgba(67,48,32,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.55}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+a{color:inherit}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(18px,5vw,72px);border-bottom:1px solid var(--line);background:rgba(243,236,223,.88);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.brand{font:600 1.05rem 'Playfair Display',serif;letter-spacing:.02em}.brand span{color:var(--rust)}.nav{display:flex;align-items:center;gap:22px;font-size:.82rem;color:var(--muted)}.nav a{text-decoration:none}.nav a:hover{color:var(--rust)}
+.music{border:1px solid var(--line);border-radius:99px;background:var(--white);padding:9px 14px;color:var(--ink);font:600 .78rem 'DM Sans';cursor:pointer}.music:hover{border-color:var(--rust)}
+.hero{min-height:82vh;display:grid;place-items:center;padding:72px 22px 80px;position:relative;overflow:hidden;text-align:center}
+.hero:before,.hero:after{content:"";position:absolute;width:270px;height:390px;border:1px solid rgba(164,81,60,.25);border-radius:48% 48% 8px 8px;transform:rotate(18deg);top:17%;left:-140px}.hero:after{left:auto;right:-145px;transform:rotate(-18deg)}
+.hero-inner{max-width:850px;position:relative;z-index:1}.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--rust);font-weight:700}.hero h1{font:600 clamp(3rem,8vw,6.8rem)/1.02 'Playfair Display',serif;margin:20px 0 18px;letter-spacing:-.045em}.hero h1 em{color:var(--rust);font-weight:500}.hero p{color:var(--muted);max-width:530px;margin:0 auto;font-size:1rem}.hero-stamp{display:inline-block;margin-top:36px;padding:9px 17px;border:1px solid var(--rust);color:var(--rust);font:600 1rem 'Caveat';transform:rotate(-4deg)}
+.scroll-note{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.intro-strip{display:flex;justify-content:center;gap:clamp(22px,7vw,90px);padding:28px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,250,241,.5)}
+.stat{text-align:center}.stat strong{display:block;font:600 1.8rem 'Playfair Display';color:var(--rust)}.stat span{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.section{max-width:1160px;margin:0 auto;padding:88px 24px}.section-head{text-align:center;margin-bottom:40px}.section-head .eyebrow{margin-bottom:10px}.section-head h2{font:600 clamp(2rem,4vw,3.2rem) 'Playfair Display';margin:0}.section-head p{color:var(--muted);max-width:550px;margin:12px auto 0}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 auto 34px}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 14px;border-radius:99px;font:500 .78rem 'DM Sans';cursor:pointer}.filter.active,.filter:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.timeline{position:relative;max-width:920px;margin:0 auto}.timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}.memory{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:52px;margin:0 0 68px;align-items:center}.memory:nth-child(even) .memory-copy{grid-column:2;grid-row:1}.memory:nth-child(even) .memory-photos{grid-column:1;grid-row:1}.memory:after{content:"";position:absolute;left:calc(50% - 6px);top:32px;width:12px;height:12px;border-radius:50%;background:var(--rust);border:4px solid var(--paper);box-shadow:0 0 0 1px var(--rust)}
+.memory-copy{padding:12px 28px}.date{font:600 1rem 'Caveat';color:var(--rust);font-size:1.35rem}.memory-copy h3{font:600 1.8rem 'Playfair Display';margin:7px 0}.memory-copy p{color:var(--muted);font-size:.9rem;margin:0}.memory-count{display:inline-block;margin-top:17px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage)}
+.memory-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.polaroid{background:var(--white);padding:10px 10px 30px;box-shadow:var(--shadow);transform:rotate(-2deg);cursor:zoom-in;transition:transform .25s,box-shadow .25s;position:relative}.polaroid:nth-child(even){transform:rotate(2.5deg);margin-top:25px}.polaroid:hover{transform:translateY(-6px) rotate(0);box-shadow:0 22px 55px rgba(67,48,32,.2)}.polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--paper2)}.polaroid figcaption{position:absolute;bottom:5px;left:0;right:0;text-align:center;font:500 1rem 'Caveat';color:#716254}.polaroid.single{max-width:290px;margin:0 auto}.polaroid.single img{aspect-ratio:4/5}
+.note{max-width:720px;margin:20px auto 0;text-align:center;padding:30px 28px;border:1px solid var(--line);background:rgba(255,250,241,.55);position:relative}.note:before{content:"✦";position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--paper);padding:0 12px;color:var(--rust)}.note p{font:italic 1.35rem 'Playfair Display';margin:0}.note small{display:block;margin-top:12px;color:var(--muted);font-size:.7rem;letter-spacing:.13em;text-transform:uppercase}
+.footer{background:#3c332c;color:#f5ecdf;text-align:center;padding:62px 22px}.footer .eyebrow{color:#d6a18d}.footer h2{font:600 clamp(2rem,5vw,3.6rem) 'Playfair Display';margin:12px 0}.footer p{color:#d1c2b1;font-size:.85rem}.footer .endmark{font:500 2rem 'Caveat';color:#d6a18d;margin-top:24px}
+.lightbox{position:fixed;inset:0;background:rgba(25,21,18,.92);z-index:30;display:none;align-items:center;justify-content:center;padding:24px}.lightbox.open{display:flex}.lightbox img{max-width:min(90vw,900px);max-height:82vh;object-fit:contain;box-shadow:0 20px 80px #000}.close{position:absolute;top:20px;right:24px;border:1px solid #b9aa98;background:transparent;color:white;border-radius:50%;width:42px;height:42px;font-size:1.4rem;cursor:pointer}.lightbox-caption{position:absolute;bottom:24px;color:#f7eee2;font:500 1.1rem 'Caveat'}
+@media(max-width:700px){.nav{display:none}.hero{min-height:75vh}.intro-strip{gap:24px}.stat strong{font-size:1.4rem}.section{padding:66px 18px}.timeline:before{left:8px}.memory,.memory:nth-child(even){grid-template-columns:1fr;gap:15px;margin-bottom:55px;padding-left:26px}.memory:after{left:2px;top:15px}.memory-copy,.memory:nth-child(even) .memory-copy{grid-column:1;grid-row:1;padding:0 0 0 8px}.memory-photos,.memory:nth-child(even) .memory-photos{grid-column:1;grid-row:2}.memory-copy h3{font-size:1.55rem}.polaroid{padding:7px 7px 25px}.polaroid figcaption{font-size:.85rem}.note p{font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">HER <span>✦</span> 2026</div>
+  <nav class="nav"><a href="#memories">The timeline</a><a href="#note">A little note</a></nav>
+  <button class="music" id="musicBtn" type="button" aria-pressed="false">♫ Play the melody</button>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">A little collection of places & moments</div>
+    <h1>Her 2026<br><em>A Year of Adventures</em></h1>
+    <p>Every journey leaves something behind — a view, a laugh, a photograph, a story worth keeping. This is a little scrapbook of her 2026.</p>
+    <div class="hero-stamp">the year, in little memories ✧</div>
+  </div>
+  <div class="scroll-note">scroll to wander ↓</div>
+</section>
+<section class="intro-strip" aria-label="Collection statistics">
+  <div class="stat"><strong>15</strong><span>Photographs</span></div>
+  <div class="stat"><strong>9</strong><span>Memory dates</span></div>
+  <div class="stat"><strong>2026</strong><span>A year to keep</span></div>
+</section>
+<section class="section" id="memories">
+  <div class="section-head"><div class="eyebrow">The journey, page by page</div><h2>Little moments, lasting memories</h2><p>Follow the dates, choose a month, and open any photograph to see it a little closer.</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="timeline" id="timeline"></div>
+  <div class="note" id="note"><p>“May there always be another road to take, another view to find, and another story waiting around the bend.”</p><small>For all the adventures still to come</small></div>
+</section>
+</main>
+<footer class="footer">
+  <div class="eyebrow">A year well travelled</div>
+  <h2>Keep wandering.<br><em>Keep collecting moments.</em></h2>
+  <p>Made with care, for her 2026 travel memories.</p>
+  <div class="endmark">to be continued… ♡</div>
+</footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer">
+  <button class="close" id="closeLightbox" aria-label="Close photograph">×</button>
+  <img id="lightboxImg" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+<script>
+const photos = [{"date": "29 January 2026", "caption": "A quiet corner of the journey", "src": "assets/memory-01.webp"}, {"date": "29 January 2026", "caption": "A day with familiar faces", "src": "assets/memory-02.webp"}, {"date": "29 January 2026", "caption": "A moment by the window", "src": "assets/memory-03.webp"}, {"date": "12 March 2026", "caption": "A little time above the clouds", "src": "assets/memory-04.webp"}, {"date": "12 March 2026", "caption": "The view, the people, the memory", "src": "assets/memory-05.jpeg"}, {"date": "20 March 2026", "caption": "A pause beside the water", "src": "assets/memory-06.jpeg"}, {"date": "20 March 2026", "caption": "A frame full of smiles", "src": "assets/memory-07.jpeg"}, {"date": "29 March 2026", "caption": "One more memory with friends", "src": "assets/memory-08.jpeg"}, {"date": "22 July 2026", "caption": "A little colour in the journey", "src": "assets/memory-09.jpeg"}, {"date": "2 August 2026", "caption": "A bouquet and a lovely day", "src": "assets/memory-10.webp"}, {"date": "9 November 2026", "caption": "Blue skies and mountain air", "src": "assets/memory-11.webp"}, {"date": "9 November 2026", "caption": "A forest-side memory", "src": "assets/memory-12.jpeg"}, {"date": "15 November 2026", "caption": "A splash of happiness", "src": "assets/memory-13.jpeg"}, {"date": "22 November 2026", "caption": "A doorway into another memory", "src": "assets/memory-14.webp"}, {"date": "22 November 2026", "caption": "A little old-world charm", "src": "assets/memory-15.webp"}];
+const timeline = document.getElementById('timeline');
+const filters = document.getElementById('filters');
+const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const groups = [];
+photos.forEach(p => {
+  let g = groups.find(x => x.date === p.date);
+  if(!g){g={date:p.date,items:[]};groups.push(g)}
+  g.items.push(p);
+});
+function monthOf(date){return date.split(' ')[1]}
+function render(active='All'){
+  timeline.innerHTML='';
+  groups.filter(g=>active==='All'||monthOf(g.date)===active).forEach((g,idx)=>{
+    const month=monthOf(g.date);
+    const node=document.createElement('article');node.className='memory';
+    const copy=document.createElement('div');copy.className='memory-copy';
+    const ordinal = g.date.split(' ')[0];
+    copy.innerHTML=`<div class="date">${g.date}</div><h3>${month} chapter</h3><p>${g.items.length===1?'One photograph, one moment to keep.':`${g.items.length} photographs from a day worth remembering.`}</p><div class="memory-count">${String(g.items.length).padStart(2,'0')} ${g.items.length===1?'photograph':'photographs'} · 2026</div>`;
+    const gallery=document.createElement('div');gallery.className='memory-photos';
+    if(g.items.length===1) gallery.classList.add('one');
+    g.items.forEach((p,i)=>{
+      const fig=document.createElement('figure');fig.className='polaroid'+(g.items.length===1?' single':'');
+      const img=document.createElement('img');img.src=p.src;img.alt=p.caption;img.loading='lazy';
+      const cap=document.createElement('figcaption');cap.textContent=p.caption;
+      fig.append(img,cap);fig.addEventListener('click',()=>openLightbox(p));gallery.append(fig);
+    });
+    node.append(copy,gallery);timeline.append(node);
+  });
+}
+const months=['All',...new Set(groups.map(g=>monthOf(g.date)))];
+months.forEach(m=>{const b=document.createElement('button');b.className='filter'+(m==='All'?' active':'');b.textContent=m==='All'?'All memories':m;b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(m)});filters.append(b)});
+render();
+const lightbox=document.getElementById('lightbox'), lightboxImg=document.getElementById('lightboxImg'), lightboxCaption=document.getElementById('lightboxCaption');
+function openLightbox(p){lightboxImg.src=p.src;lightboxImg.alt=p.caption;lightboxCaption.textContent=p.date+' · '+p.caption;lightbox.classList.add('open')}
+function closeLightbox(){lightbox.classList.remove('open');lightboxImg.src=''}
+document.getElementById('closeLightbox').addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+
+// Original, softly generated ambient melody. Audio starts only after the visitor presses play.
+let audioCtx=null, melodyTimer=null, noteIndex=0, playing=false;
+const notes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23,261.63,329.63,392.00,523.25,440.00,392.00,329.63,293.66];
+function playNote(){
+  if(!audioCtx||!playing)return;
+  const now=audioCtx.currentTime, freq=notes[noteIndex%notes.length];noteIndex++;
+  const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+  osc.type='sine';osc.frequency.value=freq;
+  gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(0.055,now+.08);gain.gain.exponentialRampToValueAtTime(0.0001,now+1.25);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+1.3);
+}
+function startMusic(){audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();playing=true;playNote();melodyTimer=setInterval(playNote,650);document.getElementById('musicBtn').textContent='♫ Pause the melody';document.getElementById('musicBtn').setAttribute('aria-pressed','true')}
+function stopMusic(){playing=false;if(melodyTimer)clearInterval(melodyTimer);if(audioCtx)audioCtx.suspend();document.getElementById('musicBtn').textContent='♫ Play the melody';document.getElementById('musicBtn').setAttribute('aria-pressed','false')}
+document.getElementById('musicBtn').addEventListener('click',()=>playing?stopMusic():startMusic());
+</script>
+</body>
+</html>
